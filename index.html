@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dominick Klane Santos — Architectural Portfolio</title>
+  <meta name="description" content="Architectural portfolio of Dominick Klane Santos, B.S. Architecture graduate from Rizal Technological University. Mixed-use developments, civic transit, institutional, and residential works." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- High-Visibility Custom Architectural Drafting Cursor -->
+  <div class="arch-cursor" id="arch-cursor" aria-hidden="true">
+    <div class="cursor-guide-h" id="cursor-guide-h"></div>
+    <div class="cursor-guide-v" id="cursor-guide-v"></div>
+    <div class="cursor-reticle" id="cursor-reticle">
+      <svg class="cursor-reticle-svg" viewBox="0 0 48 48" width="48" height="48">
+        <!-- Outer contrast halo + bronze ring -->
+        <circle cx="24" cy="24" r="18" class="reticle-halo" />
+        <circle cx="24" cy="24" r="18" class="reticle-ring" />
+        <!-- Architectural compass / drafting ticks -->
+        <line x1="24" y1="1" x2="24" y2="9" class="reticle-tick" />
+        <line x1="24" y1="39" x2="24" y2="47" class="reticle-tick" />
+        <line x1="1" y1="24" x2="9" y2="24" class="reticle-tick" />
+        <line x1="39" y1="24" x2="47" y2="24" class="reticle-tick" />
+      </svg>
+      <span class="cursor-badge" id="cursor-badge">X:0000 Y:0000</span>
+    </div>
+    <div class="cursor-pin" id="cursor-pin"></div>
+  </div>
+
+  <!-- Right-Edge Architectural Elevation Scroll Ruler -->
+  <aside class="elevation-ruler" id="elevation-ruler" aria-hidden="true">
+    <div class="ruler-track">
+      <div class="ruler-fill" id="ruler-fill"></div>
+      <div class="ruler-marker" id="ruler-marker">
+        <span class="ruler-elevation" id="ruler-elevation">EL. +00.0m</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Dominick Klane Santos Home" data-cursor="HOME">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Dominick Klane Santos</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#works" class="nav-link" data-cursor="WORKS">Selected Works</a>
+        <a href="#profile" class="nav-link" data-cursor="PROFILE">Profile &amp; CV</a>
+        <a href="#contact" class="nav-link" data-cursor="CONTACT">Contact</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to Blueprint dark drafting mode" data-cursor="MODE">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="1"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="9" y1="21" x2="9" y2="9"></line>
+          </svg>
+          <span id="theme-toggle-label">Blueprint</span>
+        </button>
+        <a href="assets/Dominick-Klane-Santos-Portfolio.pdf" class="nav-cta" download data-cursor="PDF ↓">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </a>
+      </nav>
+
+      <div class="mobile-header-actions">
+        <button type="button" class="theme-toggle theme-toggle-icon" id="theme-toggle-mobile" aria-pressed="false" aria-label="Switch to Blueprint mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="1"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="9" y1="21" x2="9" y2="9"></line>
+          </svg>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#works" class="mobile-nav-link">Selected Works</a>
+        <a href="#profile" class="mobile-nav-link">Profile &amp; CV</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="assets/Dominick-Klane-Santos-Portfolio.pdf" class="mobile-nav-cta" download>Download Full PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Title Sheet -->
+    <section class="hero" id="top" aria-label="Portfolio Cover">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-wireframe-wrap" aria-hidden="true">
+        <img src="assets/images/hero-wireframe.png" alt="" class="hero-wireframe" id="hero-wireframe" fetchpriority="high" />
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-meta-bar js-hero-fade">
+          <span class="mono-meta">B.S. Architecture · Rizal Technological University</span>
+          <span class="mono-meta">Taytay, Rizal · 14°33'N 121°08'E · SCALE 1:100</span>
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-title" aria-label="Architectural Portfolio">
+            <span class="title-line"><span class="title-line-inner">Architectural</span></span>
+            <span class="title-line"><span class="title-line-inner">Portfolio</span></span>
+          </h1>
+          <p class="hero-lead js-hero-fade">
+            Selected academic and conceptual works by <strong>Dominick Klane Santos</strong>, exploring experiential urbanism, civic infrastructure, residential resilience, and technical detailing.
+          </p>
+          <div class="hero-actions js-hero-fade">
+            <a href="#works" class="btn btn-primary js-magnetic" data-cursor="EXPLORE">
+              <span>Explore 06 Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary js-magnetic" data-open-project="eastern-haven" data-cursor="THESIS">
+              <span>Open Thesis: Eastern Haven</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-footer-strip js-hero-fade">
+          <div class="hero-stat-row">
+            <div class="hero-stat">
+              <span class="mono-label">Selected Works</span>
+              <span class="hero-stat-val"><span class="js-counter" data-target="6" data-pad="2">06</span> Projects</span>
+            </div>
+            <div class="hero-stat">
+              <span class="mono-label">Thesis Scale</span>
+              <span class="hero-stat-val"><span class="js-counter" data-target="57833" data-comma="true">57,833</span> SQM</span>
+            </div>
+            <div class="hero-stat">
+              <span class="mono-label">Core Tools</span>
+              <span class="hero-stat-val">AutoCAD · SketchUp · Enscape · V-Ray</span>
+            </div>
+          </div>
+          <a href="#works" class="scroll-cue" aria-label="Scroll to Table of Contents" data-cursor="SCROLL ↓">
+            <span class="mono-label">Index</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Architectural Marquee Band -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>01 EASTERN HAVEN · 57,833 SQM</span>
+          <span class="marquee-dot">◆</span>
+          <span>EXPERIENTIAL URBANISM</span>
+          <span class="marquee-dot">◆</span>
+          <span>02 PENITENTIARY · BRUTALIST STUDY</span>
+          <span class="marquee-dot">◆</span>
+          <span>03 SHAW BOULEVARD MRT-3</span>
+          <span class="marquee-dot">◆</span>
+          <span>04 TIERRA VERDE ROWHOUSE</span>
+          <span class="marquee-dot">◆</span>
+          <span>05 HIGH-RISE CONDO UNITS</span>
+          <span class="marquee-dot">◆</span>
+          <span>06 AIRPORT VIGAN · SPANISH CONCEPT</span>
+          <span class="marquee-dot">◆</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>01 EASTERN HAVEN · 57,833 SQM</span>
+          <span class="marquee-dot">◆</span>
+          <span>EXPERIENTIAL URBANISM</span>
+          <span class="marquee-dot">◆</span>
+          <span>02 PENITENTIARY · BRUTALIST STUDY</span>
+          <span class="marquee-dot">◆</span>
+          <span>03 SHAW BOULEVARD MRT-3</span>
+          <span class="marquee-dot">◆</span>
+          <span>04 TIERRA VERDE ROWHOUSE</span>
+          <span class="marquee-dot">◆</span>
+          <span>05 HIGH-RISE CONDO UNITS</span>
+          <span class="marquee-dot">◆</span>
+          <span>06 AIRPORT VIGAN · SPANISH CONCEPT</span>
+          <span class="marquee-dot">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Works / Table of Contents -->
+    <section class="section works-section" id="works" aria-labelledby="works-heading">
+      <div class="container">
+        <div class="section-header js-reveal">
+          <div>
+            <p class="mono-kicker">Table of Contents · 01 — 06</p>
+            <h2 class="section-title" id="works-heading">Selected Works</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by typology">
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all" data-cursor="FILTER">All (06)</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="mixed-use" data-cursor="FILTER">Mixed-Use</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="civic" data-cursor="FILTER">Civic &amp; Transit</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="residential" data-cursor="FILTER">Residential</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="institutional" data-cursor="FILTER">Institutional</button>
+          </div>
+        </div>
+
+        <!-- Featured Thesis Banner (Project 01) -->
+        <article class="featured-thesis js-reveal" id="featured-thesis-card">
+          <div class="featured-media" data-open-project="eastern-haven" data-cursor="OPEN ↗">
+            <img src="assets/images/p01-aerial.jpg" alt="Aerial masterplan render of Eastern Haven Mixed-Use Development in Taytay, Rizal" loading="lazy" />
+            <span class="featured-badge mono-meta">01 · Architectural Thesis</span>
+          </div>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span class="mono-meta">Mixed-Use Development</span>
+              <span class="mono-meta">57,833 SQM</span>
+            </div>
+            <h3 class="featured-title">Eastern Haven</h3>
+            <p class="featured-location">Manila East Road, Taytay, Rizal</p>
+            <p class="featured-desc">
+              Guided by the concept <em>"Building Blocks of Rizal's Progress,"</em> Eastern Haven unites a Commercial Hub, a 21-storey Corporate Tower, and a Cultural Center around open plazas and experiential pedestrian circulation.
+            </p>
+            <div class="featured-zones">
+              <span class="zone-pill">Masterplan</span>
+              <span class="zone-pill">Commercial Building</span>
+              <span class="zone-pill">Corporate Building</span>
+              <span class="zone-pill">Cultural Building</span>
+              <span class="zone-pill">CAD Plans &amp; Sections</span>
+            </div>
+            <div class="featured-actions">
+              <button type="button" class="btn btn-primary js-magnetic" data-open-project="eastern-haven" data-cursor="OPEN ↗">
+                <span>View Full Monograph &amp; Plans</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Full 6-Project Architectural Index Grid -->
+        <div class="project-grid" id="project-grid" aria-live="polite">
+          <!-- Populated cleanly by app.js from data/projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Architect Profile & Curriculum Vitae -->
+    <section class="section profile-section" id="profile" aria-labelledby="profile-heading">
+      <div class="container">
+        <div class="profile-top js-reveal">
+          <div class="profile-portrait-col">
+            <figure class="portrait-frame">
+              <img src="assets/images/portrait.png" alt="Portrait of Dominick Klane Santos" loading="lazy" />
+            </figure>
+          </div>
+
+          <div class="profile-bio-col">
+            <p class="mono-kicker">Architect Profile</p>
+            <h2 class="section-title" id="profile-heading">Hello, There!</h2>
+            <p class="profile-lead">
+              I'm Dominick, a fresh architecture graduate from Rizal Technological University. Throughout my academic years — especially working on my thesis focusing on mixed-use developments and experiential urbanism — I've developed a strong foundation in both creative design and technical detailing using tools like AutoCAD and SketchUp.
+            </p>
+            <div class="profile-quick-info">
+              <div class="info-pair">
+                <span class="mono-label">Location</span>
+                <span>Taytay, Rizal, Philippines</span>
+              </div>
+              <div class="info-pair">
+                <span class="mono-label">Degree</span>
+                <span>B.S. in Architecture (2021–2026)</span>
+              </div>
+              <div class="info-pair">
+                <span class="mono-label">Focus</span>
+                <span>Mixed-Use, Experiential Urbanism &amp; Technical Detailing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-grid">
+          <div class="cv-column js-reveal">
+            <h3 class="cv-heading">Education</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <span class="mono-meta">2021 — 2026</span>
+                <strong class="cv-title">Rizal Technological University (Boni Campus)</strong>
+                <span class="cv-sub">Bachelor of Science in Architecture</span>
+              </li>
+              <li class="cv-item">
+                <span class="mono-meta">2019 — 2021</span>
+                <strong class="cv-title">Our Lady of Fatima University</strong>
+                <span class="cv-sub">Senior High School</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cv-column js-reveal">
+            <h3 class="cv-heading">Experience</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <span class="mono-meta">June 2024 — Aug 2024</span>
+                <strong class="cv-title">Epicurean Partners Exchange, Inc.</strong>
+                <span class="cv-sub">Design Intern</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cv-column js-reveal">
+            <h3 class="cv-heading">Skills</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <span class="mono-meta">Software &amp; Drafting</span>
+                <strong class="cv-title">AutoCAD, SketchUp, Enscape, V-Ray &amp; Photoshop</strong>
+              </li>
+              <li class="cv-item">
+                <span class="mono-meta">Design &amp; Visualization</span>
+                <strong class="cv-title">3D Modeling, Space Planning &amp; Rendering</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cv-column js-reveal">
+            <h3 class="cv-heading">Languages</h3>
+            <ul class="cv-list">
+              <li class="cv-item">
+                <strong class="cv-title">Filipino</strong>
+                <span class="cv-sub">Native</span>
+              </li>
+              <li class="cv-item">
+                <strong class="cv-title">English</strong>
+                <span class="cv-sub">Professional Proficiency</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Contact Sheet -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-wireframe-wrap" aria-hidden="true">
+        <img src="assets/images/closing-wireframe.png" alt="" class="contact-wireframe" id="closing-wireframe" loading="lazy" />
+      </div>
+
+      <div class="container contact-inner">
+        <div class="contact-content js-reveal">
+          <p class="mono-kicker">Inquiries &amp; Collaboration</p>
+          <h2 class="contact-title" id="contact-heading">Let's Build the Future Together.</h2>
+          <p class="contact-lead">
+            Available for junior architect roles, architectural visualization, space planning, and design collaborations across Metro Manila and Rizal.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="mono-label">Email</span>
+              <div class="contact-value-group">
+                <a href="mailto:klanesantos99@gmail.com" class="contact-link" data-cursor="MAIL ↗">klanesantos99@gmail.com</a>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-copy="klanesantos99@gmail.com" data-cursor="COPY">Copy email</button>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="mono-label">Phone</span>
+              <div class="contact-value-group">
+                <a href="tel:+639755593023" class="contact-link" data-cursor="CALL ↗">0975 559 3023</a>
+                <button type="button" class="copy-btn" id="copy-phone-btn" data-copy="09755593023" data-cursor="COPY">Copy number</button>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="mono-label">Address</span>
+              <span class="contact-text">Taytay, Rizal, Philippines</span>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:klanesantos99@gmail.com?subject=Architectural%20Portfolio%20Inquiry" class="btn btn-primary js-magnetic" data-cursor="SEND ↗">Send an Email</a>
+            <a href="assets/Dominick-Klane-Santos-Portfolio.pdf" class="btn btn-secondary" download data-cursor="PDF ↓">Download Portfolio PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono-meta">© 2026 Dominick Klane Santos · Architectural Portfolio</span>
+      <div class="footer-links">
+        <a href="#top" class="mono-meta footer-link" data-cursor="TOP ↑">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Monograph Modal (Deep-Linkable Case Study) -->
+  <div class="monograph-modal" id="monograph-modal" role="dialog" aria-modal="true" aria-labelledby="monograph-title" hidden>
+    <div class="monograph-backdrop" data-close-monograph data-cursor="CLOSE"></div>
+    <div class="monograph-sheet" tabindex="-1">
+      <header class="monograph-topbar">
+        <div class="monograph-topbar-left">
+          <span class="mono-meta" id="monograph-number">PROJECT — 01</span>
+          <span class="topbar-sep" aria-hidden="true">/</span>
+          <span class="monograph-topbar-title" id="monograph-topbar-title">Eastern Haven</span>
+        </div>
+        <div class="monograph-topbar-right">
+          <button type="button" class="icon-btn" id="monograph-prev" aria-label="Previous project" data-cursor="PREV">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span class="btn-text-sm">Prev</span>
+          </button>
+          <button type="button" class="icon-btn" id="monograph-next" aria-label="Next project" data-cursor="NEXT">
+            <span class="btn-text-sm">Next</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <button type="button" class="icon-btn close-btn" id="monograph-close" data-close-monograph aria-label="Close project view" data-cursor="CLOSE">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="monograph-body" id="monograph-body">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoomable Plate & CAD Blueprint Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image plate viewer" hidden>
+    <div class="lightbox-topbar">
+      <div class="lightbox-caption-wrap">
+        <span class="mono-meta" id="lightbox-counter">01 / 04</span>
+        <span class="lightbox-title" id="lightbox-title">Plate Title</span>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightbox-zoom" aria-pressed="false" aria-label="Toggle zoom" data-cursor="ZOOM">Zoom 2×</button>
+        <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous plate" data-cursor="PREV">←</button>
+        <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next plate" data-cursor="NEXT">→</button>
+        <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close plate viewer" data-cursor="CLOSE">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img src="" alt="" id="lightbox-img" class="lightbox-img" data-cursor="ZOOM +" />
+    </div>
+    <p class="lightbox-desc" id="lightbox-desc"></p>
+  </div>
+
+  <!-- GSAP 3 + ScrollTrigger (Official GreenSock CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
